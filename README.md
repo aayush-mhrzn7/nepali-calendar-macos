@@ -17,6 +17,8 @@ open NepaliCalendar.app
 
 Quit from the `…` button in the panel. Run tests with `swift test`.
 
+The release build is about **350 KB** (`NepaliCalendar.app`), or about **85 KB** zipped. It uses the Swift runtime and frameworks built into macOS, so nothing else is bundled.
+
 ## Code
 
 The code is kept deliberately small (about 500 lines across five files):
