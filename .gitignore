@@ -1,0 +1,4 @@
+.build/
+NepaliCalendar.app/
+.DS_Store
+.swiftpm/
