@@ -21,7 +21,7 @@ struct CalendarView: View {
                 row(BSCalendar.weekdayNames.indices.map { i in
                     Text(BSCalendar.weekdayNames[i])
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(i == 6 ? Color.red : Color.secondary)
+                        .foregroundStyle((i == 0 || i == 6) ? Color.red : Color.secondary)
                         .padding(.bottom, 2)
                 })
                 ForEach(weeks.indices, id: \.self) { w in
@@ -84,7 +84,7 @@ struct CalendarView: View {
     private func cell(_ date: BSDate) -> some View {
         let isToday = date == today
         let holidays = HolidayStore.shared.holidays(on: date)
-        let isRed = BSCalendar.weekday(of: date) == 6 || holidays.contains { !$0.isInternational }
+        let isRed = [0, 6].contains(BSCalendar.weekday(of: date)) || holidays.contains { !$0.isInternational }
         let tint: Color? = isRed ? .red : (holidays.isEmpty ? nil : .orange)
 
         return Button { selected = date } label: {
